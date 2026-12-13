@@ -29,6 +29,8 @@ python -m unittest discover -s tests -v
 
 The \`National cycle\` workflow runs daily and can also be started manually. It validates the state, advances one simulated day, writes a daily report and commits the resulting state and report. The workflow is a scheduled job, not a continuously running server; GitHub may delay scheduled runs or disable schedules under repository inactivity policies. The authoritative clock is the recorded simulation day, not wall-clock time.
 
+The \`Deploy national portal\` workflow publishes the static site in \`website/\` through GitHub Pages. One initial repository setting is required; see [portal deployment](docs/portal-deployment.md).
+
 ## Fiscal integrity
 
 - Revenue and expenditure are itemised and reconcile to their annual totals.
