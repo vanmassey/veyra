@@ -6,7 +6,8 @@
     "total": 1250000,
     "working_age_share": 0.64,
     "labour_force_participation": 0.72,
-    "unemployment_rate": 0.065
+    "unemployment_rate": 0.065,
+    "annual_natural_growth": 0.006
   },
   "economy": {
     "nominal_gdp_vcr": 42000000000,
@@ -20,7 +21,22 @@
     "treasury_cash_vcr": 4200000000,
     "annual_revenue_vcr": 8400000000,
     "annual_spending_vcr": 8900000000,
-    "public_debt_vcr": 12600000000
+    "public_debt_vcr": 12600000000,
+    "revenue_categories_vcr": {
+      "personal_income_tax": 3200000000,
+      "consumption_tax": 2800000000,
+      "corporate_tax": 1600000000,
+      "other_revenue": 800000000
+    },
+    "expenditure_categories_vcr": {
+      "social_protection": 2600000000,
+      "healthcare": 1800000000,
+      "education": 1200000000,
+      "infrastructure": 1300000000,
+      "defence_and_security": 800000000,
+      "public_administration": 700000000,
+      "debt_interest": 500000000
+    }
   },
   "government": {
     "prime_minister": "Founding caretaker administration",
