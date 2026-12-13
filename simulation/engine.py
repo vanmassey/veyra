@@ -51,7 +51,10 @@ def advance(s: dict) -> tuple[dict, dict]:
     daily_spending = round(pf["annual_spending_vcr"] / 365)
     net = daily_revenue - daily_spending
     pf["treasury_cash_vcr"] += net
-    pf["public_debt_vcr"] = max(0, pf["public_debt_vcr"] - max(0, net))
+    if net < 0:
+        pf["public_debt_vcr"] += -net
+    else:
+        pf["public_debt_vcr"] = max(0, pf["public_debt_vcr"] - net)
 
     # Small daily drift toward annual macroeconomic assumptions.
     econ = n["economy"]
