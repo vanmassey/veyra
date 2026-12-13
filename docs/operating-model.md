@@ -12,7 +12,7 @@ All values below are fictional scenario inputs, not real-world data or forecasts
 |---|---:|
 | Population | 1,250,000 |
 | Nominal GDP | VCR 42.0bn |
-| Annual real growth assumption | 1.8% |
+| Aggregate real growth (initial weighted rate) | 1.8% |
 | Annual inflation assumption | 2.4% |
 | Annual natural population growth assumption | 0.6% |
 | Unemployment | 6.5% |
@@ -23,7 +23,7 @@ All values below are fictional scenario inputs, not real-world data or forecasts
 
 ## Economic and fiscal mechanics
 
-The engine compounds nominal GDP using the declared real-growth and inflation assumptions. Population changes only through the declared natural-growth assumption. Migration, labour-market transitions, production sectors, household demand, and firm investment are not yet represented.
+Nominal GDP is the sum of value added in agriculture, industry, and services. Each sector has a declared real-growth assumption and a fixed employment share; the common inflation assumption converts real sector growth into nominal value added. The aggregate real-growth rate is calculated from sector value-added weights. Labour-force and employment counts are derived from population, working-age share, participation, and the fixed unemployment assumption. Population changes only through the declared natural-growth assumption. Migration, dynamic hiring and firing, household demand, and firm investment are not yet represented. See the [sectoral economic model](economic-model.md).
 
 The budget is itemised into revenue and expenditure categories. Daily category accruals use the actual 365- or 366-day calendar year and cumulative integer allocation, so category totals reconcile exactly over a complete year. Every report publishes an itemised daily Treasury ledger.
 
@@ -41,14 +41,15 @@ The initial annual interest allocation is part of the expenditure budget. It is 
 
 ## Current limitations
 
-The simulation remains a macro-level prototype. It does not yet include a complete System of National Accounts, tax bases and tax rates, a debt maturity schedule, bond issuance, public-sector balance sheets, monetary transmission, subnational budgets, regional inequality, migration, elections, parties, agent-level citizens, or causal public-service outcomes. Annual budget allocations are assumptions rather than costed departmental plans.
+The simulation remains a macro-level prototype. It does not yet include a complete System of National Accounts, tax bases and tax rates, a debt maturity schedule, bond issuance, public-sector balance sheets, monetary transmission, subnational budgets, regional inequality, migration, dynamic employment transitions, elections, parties, agent-level citizens, or causal public-service outcomes. Annual budget allocations are assumptions rather than costed departmental plans.
 
 ## Development sequence
 
 1. Fiscal ledger and reconciliation rules. **Implemented in this release.**
-2. Sectoral production, labour-market flows, and household/firm accounts.
-3. Cabinet portfolios, bills, parliamentary votes, and judicial review.
-4. Regions, local government, infrastructure and service delivery.
-5. External states, trade flows, treaties and diplomatic events.
-6. Elections, political parties, voter preferences, and public opinion.
-7. Independent audit reports, stress tests, and scenario comparison.
+2. Three-sector value-added and labour-market aggregates. **Implemented in this release.**
+3. Labour demand, wages, household and firm accounts, and productivity drivers.
+4. Cabinet portfolios, bills, parliamentary votes, and judicial review.
+5. Regions, local government, infrastructure and service delivery.
+6. External states, trade flows, treaties and diplomatic events.
+7. Elections, political parties, voter preferences, and public opinion.
+8. Independent audit reports, stress tests, and scenario comparison.
