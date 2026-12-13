@@ -14,6 +14,7 @@ Veyra is a fictional federal parliamentary republic. Its institutions, populatio
 - Currency: Veyran Crown (VCR)
 - Simulation clock: One national day per successful cycle
 - Fiscal system: Itemised revenue and expenditure categories with a daily Treasury ledger
+- Economic model: Three-sector value-added accounts and labour-market aggregates
 
 ## Run locally
 
@@ -43,4 +44,4 @@ The \`National cycle\` workflow runs daily and can also be started manually. It 
 - AI-generated figures are not accepted as accounting data or authoritative state changes.
 - Constitutional and engine changes remain reviewable code changes.
 
-See [the constitution](government/constitution.md), [operating model](docs/operating-model.md), [fiscal framework](docs/fiscal-framework.md) and [audit policy](governance/audit-policy.md).
+See [the constitution](government/constitution.md), [operating model](docs/operating-model.md), [economic model](docs/economic-model.md), [fiscal framework](docs/fiscal-framework.md) and [audit policy](governance/audit-policy.md).
