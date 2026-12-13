@@ -227,5 +227,43 @@ class GovernanceProcedureTests(unittest.TestCase):
                 }
             })
 
+
+
+from simulation.federal import load_federation, regional_accounts, validate_federation
+
+
+class FederalAccountsTests(unittest.TestCase):
+    def test_federal_configuration_is_valid(self):
+        federation = load_federation()
+        state = load_state()
+        validate_federation(federation, set(state["economy"]["sectors"]))
+        self.assertEqual(len(federation["federal_units"]), 6)
+
+    def test_regional_accounts_reconcile_to_national_totals(self):
+        state = load_state()
+        report = regional_accounts(state)
+        rows = report["federal_units"]
+        totals = report["national_totals"]
+        self.assertEqual(sum(x["population"] for x in rows), state["population"]["total"])
+        self.assertEqual(sum(x["nominal_gdp_vcr"] for x in rows), state["economy"]["nominal_gdp_vcr"])
+        self.assertEqual(sum(x["employed_people"] for x in rows), totals["employed_people"])
+        for sector in state["economy"]["sectors"]:
+            self.assertEqual(
+                sum(x["sector_accounts"][sector]["nominal_value_added_vcr"] for x in rows),
+                state["economy"]["sectors"][sector]["nominal_value_added_vcr"],
+            )
+
+    def test_daily_report_contains_federal_accounts(self):
+        new, report = advance(load_state())
+        self.assertEqual(len(report["federal_accounts"]["federal_units"]), 6)
+        self.assertEqual(report["federal_accounts"]["national_totals"]["population"], report["population"])
+        self.assertEqual(new["last_cycle"]["federal_accounts"], report["federal_accounts"])
+
+    def test_invalid_regional_distribution_is_rejected(self):
+        federation = load_federation()
+        federation["federal_units"][0]["sector_output_shares"]["agriculture"] += 0.1
+        with self.assertRaises(ValueError):
+            validate_federation(federation, set(load_state()["economy"]["sectors"]))
+
 if __name__ == "__main__":
     unittest.main()

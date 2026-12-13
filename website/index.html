@@ -22,6 +22,7 @@ h2{font:1.7rem Georgia,serif;margin-top:34px}.links{display:flex;flex-wrap:wrap;
 <h2>National indicators</h2><div id="status">Loading latest published national data…</div>
 <section class="grid" id="metrics" aria-live="polite"></section>
 <h2>Economic sectors</h2><section class="grid" id="sectors" aria-live="polite"></section>
+<h2>Federal regions — proposed</h2><section class="grid" id="regions" aria-live="polite"></section>
 <h2>Constitutional institutions</h2><section class="grid" id="institutions" aria-live="polite"></section>
 <h2>Official records</h2><div class="links">
 <a href="https://github.com/vanmassey/veyra/blob/main/government/constitution.md">Constitution</a>
@@ -40,6 +41,7 @@ const ROOT="https://raw.githubusercontent.com/vanmassey/veyra/main/";
 const DATA=ROOT+"state/national.json";
 const INSTITUTIONS=ROOT+"config/institutions.json";
 const BILLS=ROOT+"government/legislature/bills.json";
+const FEDERATION=ROOT+"config/federation.json";
 const esc=(v)=>String(v).replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;").replaceAll("'","&#39;");
 const fmt=(n)=>new Intl.NumberFormat("en-GB",{maximumFractionDigits:2}).format(n);
 const money=(n)=>"VCR "+fmt(n);
@@ -47,9 +49,9 @@ const label=(value)=>String(value).replaceAll("_"," ");
 async function load(){
  const status=document.querySelector("#status");
  try{
-  const responses=await Promise.all([DATA,INSTITUTIONS,BILLS].map(url=>fetch(url,{cache:"no-store"})));
+  const responses=await Promise.all([DATA,INSTITUTIONS,BILLS,FEDERATION].map(url=>fetch(url,{cache:"no-store"})));
   if(responses.some(r=>!r.ok))throw Error("A published data source could not be read");
-  const [s,inst,bills]=await Promise.all(responses.map(r=>r.json()));
+  const [s,inst,bills,federation]=await Promise.all(responses.map(r=>r.json()));
   const labourForce=Math.round(s.population.total*s.population.working_age_share*s.population.labour_force_participation);
   const unemployed=Math.round(labourForce*s.population.unemployment_rate);
   const employed=labourForce-unemployed;
@@ -67,6 +69,24 @@ async function load(){
   document.querySelector("#metrics").innerHTML=cards.map(([l,v,u])=>'<article class="card"><div class="label">'+esc(l)+'</div><div class="value">'+esc(v)+'</div><div class="unit">'+esc(u)+'</div></article>').join("");
   const sectors=Object.entries(s.economy.sectors||{});
   document.querySelector("#sectors").innerHTML=sectors.map(([name,x])=>'<article class="card"><div class="label">'+esc(name)+'</div><div class="value">'+money(x.nominal_value_added_vcr)+'</div><div class="unit">Real growth assumption '+fmt(x.annual_real_growth*100)+'% · Employment share '+fmt(x.employment_share*100)+'%</div></article>').join("");
+
+  const allocate=(total,weights)=>{const amounts=weights.slice(0,-1).map(w=>Math.round(total*w));amounts.push(total-amounts.reduce((a,b)=>a+b,0));return amounts;};
+  const units=federation.federal_units;
+  const regionRows=units.map(u=>({id:u.id,name:u.name,status:u.administrative_status,population:0,gdp:0,employed:0}));
+  const regionalPop=allocate(s.population.total,units.map(u=>u.population_share));
+  regionRows.forEach((r,i)=>r.population=regionalPop[i]);
+  const sectorNames=Object.keys(s.economy.sectors);
+  const labourForce=Math.round(Math.round(s.population.total*s.population.working_age_share)*s.population.labour_force_participation);
+  const totalEmployed=labourForce-Math.round(labourForce*s.population.unemployment_rate);
+  const sectorWorkers=allocate(totalEmployed,sectorNames.map(name=>s.economy.sectors[name].employment_share));
+  sectorNames.forEach((name,j)=>{
+   const sector=s.economy.sectors[name];
+   const output=allocate(sector.nominal_value_added_vcr,units.map(u=>u.sector_output_shares[name]));
+   const workers=allocate(sectorWorkers[j],units.map(u=>u.sector_employment_shares[name]));
+   regionRows.forEach((r,i)=>{r.gdp+=output[i];r.employed+=workers[i];});
+  });
+  document.querySelector("#regions").innerHTML=regionRows.map(r=>'<article class="card"><div class="label">'+esc(r.name)+' · '+esc(r.status)+'</div><div class="value">'+money(r.gdp)+'</div><div class="unit">Population '+fmt(r.population)+' · Employed '+fmt(r.employed)+' · GDP per capita '+money(Math.round(r.gdp/r.population))+'</div></article>').join("");
+
   const ministryCount=inst.executive.cabinet.ministries.length;
   const courtCount=inst.judiciary.institutions.length;
   const body=[

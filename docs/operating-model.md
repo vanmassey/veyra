@@ -37,6 +37,10 @@ The founding institutional register defines eight proposed ministerial portfolio
 
 Legislation uses an evidence-gated lifecycle: draft, introduced, committee review, committee report, floor vote, presidential assent and commencement. Introduction requires full bill text, a sponsor and a fiscal assessment. A floor vote requires a dated attendance and vote tally that reaches quorum; a passed bill must then receive presidential assent and a commencement date. The register begins with zero bills. See [institutions and legislative procedure](institutions-and-legislation.md).
 
+## Federal and regional accounts
+
+The federal design currently contains six proposed units. Regional population shares sum to 100%; each national sector's value added and employment are allocated across the six units using published configuration shares. The national report includes regional population, sector accounts, employment, nominal GDP and GDP per capita. Integer allocation residuals are assigned to the final unit, so regional sums exactly match national totals. These are scenario distributions, not measured regional statistics. No regional capitals, boundaries, governments, regional budgets, migration or commuting flows are modelled yet. See [federal structure](federal-structure.md).
+
 ## Model governance
 
 - Deterministic state transitions: identical input state produces identical next state and ledger, excluding the report-generation timestamp.

@@ -8,6 +8,8 @@ import math
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
+from simulation.federal import regional_accounts
+
 ROOT = Path(__file__).resolve().parents[1]
 STATE_FILE = ROOT / "state" / "national.json"
 REPORT_DIR = ROOT / "records" / "daily"
@@ -209,6 +211,7 @@ def advance(s: dict) -> tuple[dict, dict]:
         raise RuntimeError("Daily Treasury ledger failed its financing identity")
 
     validate(n)
+    federal_accounts = regional_accounts(n)
     after_hash = digest(n)
     n["last_cycle"] = {
         "day": n["day"],
@@ -216,6 +219,7 @@ def advance(s: dict) -> tuple[dict, dict]:
         "previous_state_sha256": before_hash,
         "resulting_state_sha256": after_hash,
         "finance_ledger": ledger,
+        "federal_accounts": federal_accounts,
     }
     report = {
         "country": "Republic of Veyra",
@@ -234,6 +238,7 @@ def advance(s: dict) -> tuple[dict, dict]:
             "unemployment_rate_assumption": population["unemployment_rate"],
         },
         "sector_accounts": sector_accounts,
+        "federal_accounts": federal_accounts,
         "nominal_gdp_vcr": econ["nominal_gdp_vcr"],
         "annual_real_growth_weighted": econ["annual_real_growth"],
         "annual_inflation_assumption": econ["annual_inflation"],

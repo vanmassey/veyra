@@ -16,6 +16,7 @@ Veyra is a fictional federal parliamentary republic. Its institutions, populatio
 - Fiscal system: Itemised revenue and expenditure categories with a daily Treasury ledger
 - Economic model: Three-sector value-added accounts and labour-market aggregates
 - Institutions: Provisional cabinet design, legislature blueprint, independent offices and evidence-gated legislation
+- Federation: Six proposed federal units with reconciling regional population, output and employment accounts
 
 ## Run locally
 
@@ -51,4 +52,4 @@ The \`Deploy national portal\` workflow publishes the static site in \`website/\
 - AI-generated figures are not accepted as accounting data or authoritative state changes.
 - Constitutional and engine changes remain reviewable code changes.
 
-See [the constitution](government/constitution.md), [institutions and legislative procedure](docs/institutions-and-legislation.md), [operating model](docs/operating-model.md), [economic model](docs/economic-model.md), [fiscal framework](docs/fiscal-framework.md) and [audit policy](governance/audit-policy.md).
+See [the constitution](government/constitution.md), [institutions and legislative procedure](docs/institutions-and-legislation.md), [federal structure](docs/federal-structure.md), [operating model](docs/operating-model.md), [economic model](docs/economic-model.md), [fiscal framework](docs/fiscal-framework.md) and [audit policy](governance/audit-policy.md).

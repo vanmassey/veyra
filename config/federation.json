@@ -1,0 +1,104 @@
+{
+  "schema_version": 1,
+  "country": "Republic of Veyra",
+  "status": "provisional_design",
+  "federal_units": [
+    {
+      "id": "northmarch",
+      "name": "Northmarch",
+      "administrative_status": "proposed",
+      "population_share": 0.16,
+      "sector_output_shares": {
+        "agriculture": 0.22,
+        "industry": 0.15,
+        "services": 0.14
+      },
+      "sector_employment_shares": {
+        "agriculture": 0.16,
+        "industry": 0.16,
+        "services": 0.16
+      }
+    },
+    {
+      "id": "westhaven",
+      "name": "Westhaven",
+      "administrative_status": "proposed",
+      "population_share": 0.15,
+      "sector_output_shares": {
+        "agriculture": 0.18,
+        "industry": 0.2,
+        "services": 0.13
+      },
+      "sector_employment_shares": {
+        "agriculture": 0.15,
+        "industry": 0.15,
+        "services": 0.15
+      }
+    },
+    {
+      "id": "eastmere",
+      "name": "Eastmere",
+      "administrative_status": "proposed",
+      "population_share": 0.18,
+      "sector_output_shares": {
+        "agriculture": 0.12,
+        "industry": 0.24,
+        "services": 0.17
+      },
+      "sector_employment_shares": {
+        "agriculture": 0.18,
+        "industry": 0.18,
+        "services": 0.18
+      }
+    },
+    {
+      "id": "southreach",
+      "name": "Southreach",
+      "administrative_status": "proposed",
+      "population_share": 0.2,
+      "sector_output_shares": {
+        "agriculture": 0.25,
+        "industry": 0.14,
+        "services": 0.16
+      },
+      "sector_employment_shares": {
+        "agriculture": 0.2,
+        "industry": 0.2,
+        "services": 0.2
+      }
+    },
+    {
+      "id": "central_plains",
+      "name": "Central Plains",
+      "administrative_status": "proposed",
+      "population_share": 0.23,
+      "sector_output_shares": {
+        "agriculture": 0.2,
+        "industry": 0.23,
+        "services": 0.25
+      },
+      "sector_employment_shares": {
+        "agriculture": 0.23,
+        "industry": 0.23,
+        "services": 0.23
+      }
+    },
+    {
+      "id": "federal_capital_district",
+      "name": "Federal Capital District",
+      "administrative_status": "proposed",
+      "population_share": 0.08,
+      "sector_output_shares": {
+        "agriculture": 0.03,
+        "industry": 0.04,
+        "services": 0.15
+      },
+      "sector_employment_shares": {
+        "agriculture": 0.08,
+        "industry": 0.08,
+        "services": 0.08
+      }
+    }
+  ],
+  "allocation_notice": "Region names, population shares and sectoral distributions are fictional planning assumptions. No boundaries, regional capitals, local administrations, migration or inter-regional commuting are modelled yet. Employment is allocated by population share pending a labour mobility model."
+}
