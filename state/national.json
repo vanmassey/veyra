@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "day": 0,
+  "date": "2026-12-13",
+  "population": {
+    "total": 1250000,
+    "working_age_share": 0.64,
+    "labour_force_participation": 0.72,
+    "unemployment_rate": 0.065
+  },
+  "economy": {
+    "nominal_gdp_vcr": 42000000000,
+    "annual_real_growth": 0.018,
+    "annual_inflation": 0.024,
+    "base_interest_rate": 0.035,
+    "productivity_index": 100.0,
+    "confidence_index": 100.0
+  },
+  "public_finance": {
+    "treasury_cash_vcr": 4200000000,
+    "annual_revenue_vcr": 8400000000,
+    "annual_spending_vcr": 8900000000,
+    "public_debt_vcr": 12600000000
+  },
+  "government": {
+    "prime_minister": "Founding caretaker administration",
+    "cabinet_status": "provisional",
+    "parliament_status": "founding assembly",
+    "approval_percent": 58.0
+  },
+  "external": {
+    "trade_balance_vcr_annual": 0,
+    "foreign_reserves_vcr": 6500000000,
+    "diplomatic_relations": []
+  },
+  "last_cycle": null
+}
