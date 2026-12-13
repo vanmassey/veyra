@@ -1,0 +1,41 @@
+name: National cycle
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "17 4 * * *"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: veyra-national-cycle
+  cancel-in-progress: false
+
+jobs:
+  advance-state:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out national records
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Validate and test simulation
+        run: |
+          python -m unittest discover -s tests -v
+      - name: Advance one national day
+        run: python -m simulation.engine
+      - name: Commit national records
+        run: |
+          git config user.name "Veyra National Automation"
+          git config user.email "actions@users.noreply.github.com"
+          git add state/national.json records/daily/
+          if git diff --cached --quiet; then
+            echo "No state changes to commit."
+          else
+            git commit -m "National cycle: advance simulated day"
+            git push
+          fi
