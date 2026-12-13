@@ -33,6 +33,28 @@ class NationalEngineTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             validate(bad)
 
+    def test_sector_value_added_reconciles_to_gdp(self):
+        state = load_state()
+        sectors = state["economy"]["sectors"]
+        self.assertEqual(sum(x["nominal_value_added_vcr"] for x in sectors.values()),
+                         state["economy"]["nominal_gdp_vcr"])
+        self.assertAlmostEqual(sum(x["employment_share"] for x in sectors.values()), 1.0)
+
+    def test_sector_growth_drives_gdp_and_employment_totals(self):
+        new, report = advance(load_state())
+        sectors = new["economy"]["sectors"]
+        self.assertEqual(sum(x["nominal_value_added_vcr"] for x in sectors.values()),
+                         new["economy"]["nominal_gdp_vcr"])
+        self.assertEqual(sum(x["employed_people"] for x in report["sector_accounts"].values()),
+                         report["labour_market"]["employed"])
+        self.assertAlmostEqual(report["annual_real_growth_weighted"], 0.018, places=6)
+
+    def test_invalid_sector_output_is_rejected(self):
+        bad = load_state()
+        bad["economy"]["sectors"]["industry"]["nominal_value_added_vcr"] += 1
+        with self.assertRaises(ValueError):
+            validate(bad)
+
     def test_budget_categories_reconcile(self):
         state = load_state()
         finance = state["public_finance"]
