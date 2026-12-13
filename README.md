@@ -2,39 +2,45 @@
 
 **A continuously operated, auditable digital-state simulation.**
 
-Veyra is a fictional federal parliamentary republic. Its government, population, economy and external relations evolve through deterministic simulation cycles executed by GitHub Actions.
+Veyra is a fictional federal parliamentary republic. Its institutions, population, economy and external relations evolve through deterministic simulation cycles executed by GitHub Actions.
 
-> **Simulation notice:** Veyra, its institutions, citizens, currency and events are fictional. All figures are model outputs, not real-world economic data.
+> **Simulation notice:** Veyra, its institutions, citizens, currency and events are fictional. All figures are model outputs or explicitly declared scenario assumptions, not real-world economic data.
 
 ## Current state
 
 - State: Founding phase
 - Government: Federal parliamentary republic
-- Economic model: Mixed-market economy
+- Economic system: Mixed-market economy
 - Currency: Veyran Crown (VCR)
 - Simulation clock: One national day per successful cycle
+- Fiscal system: Itemised revenue and expenditure categories with a daily Treasury ledger
 
 ## Run locally
 
 Requires Python 3.11+; no third-party packages are needed.
 
-```bash
+\`\`\`bash
 python -m simulation.engine
 python -m unittest discover -s tests -v
-```
+\`\`\`
 
 ## Automation
 
-The `National cycle` workflow runs daily and can also be started manually. It validates the state, advances one simulated day, writes a daily report and commits the resulting state.
+The \`National cycle\` workflow runs daily and can also be started manually. It validates the state, advances one simulated day, writes a daily report and commits the resulting state and report. The workflow is a scheduled job, not a continuously running server; GitHub may delay scheduled runs or disable schedules under repository inactivity policies. The authoritative clock is the recorded simulation day, not wall-clock time.
 
-GitHub Actions is a scheduled job runner, not a continuously running server. Scheduled execution may be delayed or disabled by GitHub inactivity policies. The simulation therefore advances by recorded cycles, not wall-clock time.
+## Fiscal integrity
+
+- Revenue and expenditure are itemised and reconcile to their annual totals.
+- Daily accruals account for leap years and have no annual rounding drift.
+- Deficits use Treasury cash before new borrowing; surpluses repay debt before cash accumulates.
+- Every daily report records opening and closing balances, daily categories, financing flows and state hashes.
+- The Treasury ledger checks its financing identity each cycle.
 
 ## Governance and integrity
 
-- The simulation engine is deterministic for a given state and cycle.
-- Every cycle records its inputs, outputs and resulting state.
-- Treasury arithmetic is explicit; no AI-generated figures are accepted as accounting data.
-- AI may later advise institutions, but it must not directly alter authoritative state.
-- Changes to constitutional rules and engine logic are reviewed as code.
+- The engine is deterministic for a given state and cycle, apart from the report timestamp.
+- State transitions and assumptions are documented and tested.
+- AI-generated figures are not accepted as accounting data or authoritative state changes.
+- Constitutional and engine changes remain reviewable code changes.
 
-See [the constitution](government/constitution.md), [operating model](docs/operating-model.md) and [audit policy](governance/audit-policy.md).
+See [the constitution](government/constitution.md), [operating model](docs/operating-model.md), [fiscal framework](docs/fiscal-framework.md) and [audit policy](governance/audit-policy.md).
