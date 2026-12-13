@@ -1,0 +1,13 @@
+{
+  "name": "Republic of Veyra",
+  "short_name": "Veyra",
+  "adjective": "Veyran",
+  "government_type": "Federal parliamentary republic",
+  "economic_system": "Mixed-market economy",
+  "currency": {"name": "Veyran Crown", "code": "VCR", "minor_unit": "cent"},
+  "capital": "Provisional Capital District",
+  "founding_date": "2026-12-13",
+  "simulation_day": 0,
+  "simulation_date": "2026-12-13",
+  "simulation_notice": "Entirely fictional computational simulation."
+}
