@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Republic of Veyra — National Portal</title>
+<meta name="description" content="Official public information portal for the fictional Republic of Veyra simulation.">
+<style>
+:root{color-scheme:dark;--bg:#101820;--panel:#182632;--line:#304453;--ink:#edf3f5;--muted:#9eb0ba;--accent:#c6a66b}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,sans-serif}
+header{padding:52px max(24px,calc((100% - 1120px)/2));border-bottom:1px solid var(--line);background:linear-gradient(120deg,#182b38,#101820)}
+.kicker{color:var(--accent);letter-spacing:.16em;font-size:.75rem;font-weight:700}h1{font-family:Georgia,serif;font-size:clamp(2.5rem,7vw,5rem);font-weight:500;line-height:1.02;margin:.4rem 0}header p{color:var(--muted);max-width:650px}
+main{max-width:1120px;margin:32px auto;padding:0 24px}.notice{border:1px solid #8a754b;background:#292619;color:#e7d7b4;padding:12px 16px;border-radius:8px;font-size:.9rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;margin:22px 0}.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px}.label{color:var(--muted);font-size:.75rem;letter-spacing:.1em;text-transform:uppercase}.value{font-size:1.8rem;font-weight:650;margin-top:6px;overflow-wrap:anywhere}.unit{color:var(--muted);font-size:.85rem}
+h2{font:1.7rem Georgia,serif;margin-top:34px}.links{display:flex;flex-wrap:wrap;gap:12px}.links a{color:var(--accent)}footer{border-top:1px solid var(--line);padding:24px;color:var(--muted);text-align:center;margin-top:60px;font-size:.85rem}
+#status{color:var(--muted);font-size:.85rem}
+</style>
+</head>
+<body>
+<header><div class="kicker">NATIONAL PORTAL · EST. 2026</div><h1>Republic of Veyra</h1><p>A constitutional, federal parliamentary republic in a continuously evolving digital-state simulation.</p></header>
+<main>
+<div class="notice"><strong>Simulation notice:</strong> Veyra is entirely fictional. Its population, institutions, currency and economic indicators are computational model outputs and have no real-world legal or financial status.</div>
+<h2>National indicators</h2><div id="status">Loading latest published national data…</div>
+<section class="grid" id="metrics" aria-live="polite"></section>
+<h2>State institutions</h2><section class="grid">
+<div class="card"><strong>Executive</strong><p class="unit">Prime Minister and Cabinet administration.</p></div>
+<div class="card"><strong>Parliament</strong><p class="unit">Legislation, scrutiny and public finance authorisation.</p></div>
+<div class="card"><strong>Judiciary</strong><p class="unit">Constitutional interpretation and legal review.</p></div>
+<div class="card"><strong>Auditor-General</strong><p class="unit">Independent examination of state accounts and procedures.</p></div>
+</section>
+<h2>Official records</h2><div class="links">
+<a href="https://github.com/vanmassey/veyra/blob/main/government/constitution.md">Constitution</a>
+<a href="https://github.com/vanmassey/veyra/tree/main/records/daily">Daily national reports</a>
+<a href="https://github.com/vanmassey/veyra/blob/main/docs/operating-model.md">Economic model and assumptions</a>
+<a href="https://github.com/vanmassey/veyra">Open-source government repository</a>
+</div>
+</main>
+<footer>Republic of Veyra · Public simulation records · Data source: version-controlled national state</footer>
+<script>
+const DATA="https://raw.githubusercontent.com/vanmassey/veyra/main/state/national.json";
+const fmt=(n)=>new Intl.NumberFormat("en-GB",{maximumFractionDigits:2}).format(n);
+const money=(n)=>"VCR "+fmt(n);
+async function load(){const status=document.querySelector("#status");try{
+ const r=await fetch(DATA,{cache:"no-store"});if(!r.ok)throw Error("HTTP "+r.status);const s=await r.json();
+ const cards=[
+ ["Simulation day",fmt(s.day),"National cycle"],
+ ["Simulation date",s.date,"Recorded state date"],
+ ["Population",fmt(s.population.total),"Simulated residents"],
+ ["Nominal GDP",money(s.economy.nominal_gdp_vcr),"Modelled annual output"],
+ ["Unemployment",fmt(s.population.unemployment_rate*100)+"%","Model assumption"],
+ ["Annual inflation",fmt(s.economy.annual_inflation*100)+"%","Model assumption"],
+ ["Treasury cash",money(s.public_finance.treasury_cash_vcr),"Fictional public balance"],
+ ["Public debt",money(s.public_finance.public_debt_vcr),"Fictional public debt"]
+ ];
+ document.querySelector("#metrics").innerHTML=cards.map(([l,v,u])=>'<article class="card"><div class="label">'+l+'</div><div class="value">'+v+'</div><div class="unit">'+u+'</div></article>').join("");
+ status.textContent="Latest state loaded · Cycle "+s.day+" · "+s.date;
+ }catch(e){status.textContent="National data could not be loaded. Consult the repository for the authoritative records.";}}
+load();
+</script>
+</body></html>
