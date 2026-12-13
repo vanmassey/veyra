@@ -15,7 +15,24 @@
     "annual_inflation": 0.024,
     "base_interest_rate": 0.035,
     "productivity_index": 100.0,
-    "confidence_index": 100.0
+    "confidence_index": 100.0,
+    "sectors": {
+      "agriculture": {
+        "nominal_value_added_vcr": 3360000000,
+        "annual_real_growth": 0.015,
+        "employment_share": 0.06
+      },
+      "industry": {
+        "nominal_value_added_vcr": 11760000000,
+        "annual_real_growth": 0.02,
+        "employment_share": 0.24
+      },
+      "services": {
+        "nominal_value_added_vcr": 26880000000,
+        "annual_real_growth": 0.0175,
+        "employment_share": 0.70
+      }
+    }
   },
   "public_finance": {
     "treasury_cash_vcr": 4200000000,
