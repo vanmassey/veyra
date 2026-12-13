@@ -1,10 +1,10 @@
-import json
 import sys
 import unittest
+from datetime import date, timedelta
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from simulation.engine import advance, load_state, validate
+from simulation.engine import advance, calendar_daily_amount, digest, load_state, validate
 
 
 class NationalEngineTests(unittest.TestCase):
@@ -30,8 +30,68 @@ class NationalEngineTests(unittest.TestCase):
     def test_negative_treasury_is_rejected(self):
         bad = load_state()
         bad["public_finance"]["treasury_cash_vcr"] = -1
-        with self.assertRaises(AssertionError):
+        with self.assertRaises(ValueError):
             validate(bad)
+
+    def test_budget_categories_reconcile(self):
+        state = load_state()
+        finance = state["public_finance"]
+        self.assertEqual(sum(finance["revenue_categories_vcr"].values()), finance["annual_revenue_vcr"])
+        self.assertEqual(sum(finance["expenditure_categories_vcr"].values()), finance["annual_spending_vcr"])
+
+    def test_mismatched_budget_categories_are_rejected(self):
+        bad = load_state()
+        bad["public_finance"]["revenue_categories_vcr"]["personal_income_tax"] += 1
+        with self.assertRaises(ValueError):
+            validate(bad)
+
+    def test_annual_accrual_reconciles_without_rounding_drift(self):
+        state = load_state()
+        for year, days in ((2027, 365), (2028, 366)):
+            for categories_key in ("revenue_categories_vcr", "expenditure_categories_vcr"):
+                for category, annual_amount in state["public_finance"][categories_key].items():
+                    accrued = sum(
+                        calendar_daily_amount(annual_amount, date(year, 1, 1) + timedelta(days=i))
+                        for i in range(days)
+                    )
+                    self.assertEqual(accrued, annual_amount, f"{year}: {category}")
+
+    def test_deficit_uses_cash_before_borrowing(self):
+        old = load_state()
+        new, report = advance(old)
+        ledger = report["finance_ledger"]
+        self.assertLess(ledger["net_budget_balance_vcr"], 0)
+        self.assertGreater(ledger["cash_draw_vcr"], 0)
+        self.assertEqual(ledger["new_borrowing_vcr"], 0)
+        self.assertEqual(new["public_finance"]["public_debt_vcr"], old["public_finance"]["public_debt_vcr"])
+        self.assertEqual(ledger["net_budget_balance_vcr"],
+                         (ledger["closing_treasury_cash_vcr"] - ledger["opening_treasury_cash_vcr"]) -
+                         (ledger["closing_public_debt_vcr"] - ledger["opening_public_debt_vcr"]))
+
+    def test_deficit_borrows_after_cash_is_exhausted(self):
+        old = load_state()
+        old["public_finance"]["treasury_cash_vcr"] = 0
+        new, report = advance(old)
+        ledger = report["finance_ledger"]
+        self.assertEqual(ledger["cash_draw_vcr"], 0)
+        self.assertEqual(ledger["new_borrowing_vcr"], -ledger["net_budget_balance_vcr"])
+        self.assertEqual(new["public_finance"]["treasury_cash_vcr"], 0)
+        self.assertGreater(new["public_finance"]["public_debt_vcr"], old["public_finance"]["public_debt_vcr"])
+
+    def test_surplus_reduces_debt_before_cash_accumulates(self):
+        old = load_state()
+        old["public_finance"]["annual_revenue_vcr"] += 2_000_000_000
+        old["public_finance"]["revenue_categories_vcr"]["other_revenue"] += 2_000_000_000
+        new, report = advance(old)
+        ledger = report["finance_ledger"]
+        self.assertGreater(ledger["net_budget_balance_vcr"], 0)
+        self.assertGreater(ledger["debt_repayment_vcr"], 0)
+        self.assertEqual(ledger["closing_treasury_cash_vcr"], ledger["opening_treasury_cash_vcr"])
+        self.assertLess(new["public_finance"]["public_debt_vcr"], old["public_finance"]["public_debt_vcr"])
+
+    def test_state_digest_matches_report_hash(self):
+        new, report = advance(load_state())
+        self.assertEqual(digest(new), report["resulting_state_sha256"])
 
 
 if __name__ == "__main__":
