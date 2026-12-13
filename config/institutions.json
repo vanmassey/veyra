@@ -1,0 +1,195 @@
+{
+  "schema_version": 1,
+  "country": "Republic of Veyra",
+  "constitutional_model": "Federal parliamentary republic",
+  "executive": {
+    "head_of_state": "President of the Republic",
+    "head_of_government": "Prime Minister",
+    "status": "provisional_caretaker",
+    "presidential_office": {
+      "status": "office_unfilled",
+      "incumbent": null
+    },
+    "prime_minister": {
+      "status": "caretaker_administration",
+      "incumbent": null
+    },
+    "cabinet": {
+      "status": "provisional_unappointed",
+      "ministries": [
+        {
+          "id": "treasury",
+          "title": "Ministry of Finance and the Treasury",
+          "portfolio": "Public finance, taxation, debt management and budget execution",
+          "status": "unappointed",
+          "budget_functions": [
+            "personal_income_tax",
+            "consumption_tax",
+            "corporate_tax",
+            "other_revenue",
+            "debt_interest"
+          ],
+          "responsibilities": [
+            "Prepare the annual budget",
+            "Maintain the consolidated Treasury ledger",
+            "Publish fiscal outturns",
+            "Manage public debt and cash"
+          ]
+        },
+        {
+          "id": "economy_trade",
+          "title": "Ministry of Economy, Industry and Trade",
+          "portfolio": "Productivity, enterprise, industry, agriculture, competition and trade",
+          "status": "unappointed",
+          "budget_functions": [],
+          "responsibilities": [
+            "Coordinate economic policy",
+            "Maintain sectoral economic statistics",
+            "Develop trade and industrial policy"
+          ]
+        },
+        {
+          "id": "interior_federal",
+          "title": "Ministry of Interior and Federal Affairs",
+          "portfolio": "Federal coordination, civil administration and local government",
+          "status": "unappointed",
+          "budget_functions": [
+            "public_administration"
+          ],
+          "responsibilities": [
+            "Coordinate federal and regional administration",
+            "Maintain civil registration policy",
+            "Support local government"
+          ]
+        },
+        {
+          "id": "health_social",
+          "title": "Ministry of Health and Social Protection",
+          "portfolio": "Healthcare, public health and social protection",
+          "status": "unappointed",
+          "budget_functions": [
+            "healthcare",
+            "social_protection"
+          ],
+          "responsibilities": [
+            "Develop health policy",
+            "Coordinate public health preparedness",
+            "Administer social protection policy"
+          ]
+        },
+        {
+          "id": "education_skills",
+          "title": "Ministry of Education and Skills",
+          "portfolio": "Schools, higher education, vocational education and skills",
+          "status": "unappointed",
+          "budget_functions": [
+            "education"
+          ],
+          "responsibilities": [
+            "Develop education standards",
+            "Coordinate skills policy",
+            "Plan education investment"
+          ]
+        },
+        {
+          "id": "infrastructure_transport",
+          "title": "Ministry of Infrastructure and Transport",
+          "portfolio": "Transport, public infrastructure, housing and utilities policy",
+          "status": "unappointed",
+          "budget_functions": [
+            "infrastructure"
+          ],
+          "responsibilities": [
+            "Prepare national infrastructure plans",
+            "Coordinate transport policy",
+            "Publish major project appraisals"
+          ]
+        },
+        {
+          "id": "defence_security",
+          "title": "Ministry of Defence and National Security",
+          "portfolio": "Defence policy, national resilience and civilian security oversight",
+          "status": "unappointed",
+          "budget_functions": [
+            "defence_and_security"
+          ],
+          "responsibilities": [
+            "Prepare defence policy",
+            "Coordinate national resilience",
+            "Maintain civilian oversight of security institutions"
+          ]
+        },
+        {
+          "id": "foreign_affairs",
+          "title": "Ministry of Foreign Affairs",
+          "portfolio": "Diplomacy, treaties and international cooperation",
+          "status": "unappointed",
+          "budget_functions": [],
+          "responsibilities": [
+            "Conduct diplomatic relations",
+            "Maintain treaty records",
+            "Coordinate international cooperation"
+          ]
+        }
+      ]
+    }
+  },
+  "legislature": {
+    "name": "National Assembly of Veyra",
+    "chamber_model": "unicameral",
+    "status": "not_yet_constituted",
+    "design_target_seats": 120,
+    "members": [],
+    "electoral_law_status": "not_enacted",
+    "party_system_status": "not_established",
+    "quorum_fraction": 0.5,
+    "ordinary_bill_rule": "More votes in favour than against, with quorum present; abstentions are not counted as votes cast for or against.",
+    "constitutional_amendment_rule": "At least two-thirds of the full authorised membership, subject to constitutional review.",
+    "committees": [
+      "Finance and Appropriations",
+      "Constitution and Justice",
+      "Economy and Infrastructure",
+      "Health, Education and Social Affairs",
+      "Foreign Affairs and Defence"
+    ]
+  },
+  "judiciary": {
+    "independence_required": true,
+    "status": "not_yet_constituted",
+    "institutions": [
+      {
+        "id": "constitutional_court",
+        "title": "Constitutional Court",
+        "status": "not_constituted",
+        "judges": 0
+      },
+      {
+        "id": "supreme_court",
+        "title": "Supreme Court",
+        "status": "not_constituted",
+        "judges": 0
+      }
+    ]
+  },
+  "independent_offices": [
+    {
+      "id": "auditor_general",
+      "title": "Office of the Auditor-General",
+      "status": "office_unfilled",
+      "independence_required": true
+    },
+    {
+      "id": "electoral_commission",
+      "title": "Electoral Commission of Veyra",
+      "status": "not_constituted",
+      "independence_required": true
+    },
+    {
+      "id": "statistics_office",
+      "title": "Veyran National Statistics Office",
+      "status": "not_operational",
+      "independence_required": true
+    }
+  ],
+  "institutional_notice": "All offices, portfolios and rules are fictional design assumptions. No officeholder, elected member, party or court has yet been appointed or constituted."
+}

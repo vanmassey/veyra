@@ -15,6 +15,7 @@ Veyra is a fictional federal parliamentary republic. Its institutions, populatio
 - Simulation clock: One national day per successful cycle
 - Fiscal system: Itemised revenue and expenditure categories with a daily Treasury ledger
 - Economic model: Three-sector value-added accounts and labour-market aggregates
+- Institutions: Provisional cabinet design, legislature blueprint, independent offices and evidence-gated legislation
 
 ## Run locally
 
@@ -41,9 +42,13 @@ The \`Deploy national portal\` workflow publishes the static site in \`website/\
 
 ## Governance and integrity
 
+- The institutional register distinguishes proposed offices from constituted institutions; no ministers, MPs or judges are presented as appointed.
+- Bills cannot skip stages: introduction requires full text and a fiscal assessment; passage requires a quorate recorded vote; commencement requires presidential assent and a date.
+- The founding legislative register contains no bills and confers no legal effect on drafts.
+
 - The engine is deterministic for a given state and cycle, apart from the report timestamp.
 - State transitions and assumptions are documented and tested.
 - AI-generated figures are not accepted as accounting data or authoritative state changes.
 - Constitutional and engine changes remain reviewable code changes.
 
-See [the constitution](government/constitution.md), [operating model](docs/operating-model.md), [economic model](docs/economic-model.md), [fiscal framework](docs/fiscal-framework.md) and [audit policy](governance/audit-policy.md).
+See [the constitution](government/constitution.md), [institutions and legislative procedure](docs/institutions-and-legislation.md), [operating model](docs/operating-model.md), [economic model](docs/economic-model.md), [fiscal framework](docs/fiscal-framework.md) and [audit policy](governance/audit-policy.md).

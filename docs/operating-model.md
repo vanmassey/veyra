@@ -31,6 +31,12 @@ Deficits draw on Treasury cash first; only an uncovered deficit creates new borr
 
 The initial annual interest allocation is part of the expenditure budget. It is not yet calculated from debt stock, bond yields, or maturities. The base interest-rate assumption is therefore informational until debt-service mechanics are implemented.
 
+## Constitutional institutions
+
+The founding institutional register defines eight proposed ministerial portfolios, a unicameral National Assembly with a 120-seat design target, two proposed courts, and independent audit, election and statistics offices. They are explicitly marked unappointed or not constituted. The proposed Assembly has no elected members because no electoral law or election has yet been enacted.
+
+Legislation uses an evidence-gated lifecycle: draft, introduced, committee review, committee report, floor vote, presidential assent and commencement. Introduction requires full bill text, a sponsor and a fiscal assessment. A floor vote requires a dated attendance and vote tally that reaches quorum; a passed bill must then receive presidential assent and a commencement date. The register begins with zero bills. See [institutions and legislative procedure](institutions-and-legislation.md).
+
 ## Model governance
 
 - Deterministic state transitions: identical input state produces identical next state and ledger, excluding the report-generation timestamp.

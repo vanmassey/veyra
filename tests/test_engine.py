@@ -116,5 +116,116 @@ class NationalEngineTests(unittest.TestCase):
         self.assertEqual(digest(new), report["resulting_state_sha256"])
 
 
+# Governance procedures are tested separately from the national economic cycle.
+from simulation.governance import (
+    load_bill_register,
+    load_institutions,
+    transition_bill,
+    validate_bill,
+    validate_bill_register,
+    validate_institutions,
+)
+
+
+class GovernanceProcedureTests(unittest.TestCase):
+    def test_provisional_institutional_design_is_valid(self):
+        institutions = load_institutions()
+        validate_institutions(institutions)
+        self.assertEqual(len(institutions["executive"]["cabinet"]["ministries"]), 8)
+        self.assertEqual(institutions["legislature"]["members"], [])
+
+    def test_bill_register_starts_empty_and_pre_operational(self):
+        register = load_bill_register()
+        self.assertEqual(register["register_status"], "pre_operational")
+        self.assertEqual(register["bills"], [])
+        self.assertEqual(register["bill_count"], 0)
+        validate_bill_register(register)
+
+    def test_bill_cannot_skip_legislative_stages(self):
+        draft = {
+            "bill_id": "VY-BILL-2026-001",
+            "title": "Public Accounts Transparency Bill",
+            "created_on": "2026-12-13",
+            "status": "draft",
+        }
+        with self.assertRaises(ValueError):
+            transition_bill(draft, "passed", {})
+
+    def test_bill_requires_text_sponsor_and_fiscal_assessment(self):
+        draft = {
+            "bill_id": "VY-BILL-2026-002",
+            "title": "Public Data Standards Bill",
+            "created_on": "2026-12-13",
+            "status": "draft",
+        }
+        with self.assertRaises(ValueError):
+            transition_bill(draft, "introduced", {"sponsor": "Cabinet"})
+
+    def test_bill_needs_committee_report_quorum_vote_and_assent(self):
+        bill = {
+            "bill_id": "VY-BILL-2026-003",
+            "title": "Public Accounts Transparency Bill",
+            "created_on": "2026-12-13",
+            "status": "draft",
+        }
+        bill = transition_bill(bill, "introduced", {
+            "sponsor": "Prime Minister",
+            "bill_text": "A complete illustrative draft bill.",
+            "fiscal_assessment": {"status": "costed", "estimated_vcr": 1000000},
+            "introduced_on": "2026-12-13",
+        })
+        bill = transition_bill(bill, "committee_review", {
+            "assigned_committee": "Finance and Appropriations",
+            "referred_on": "2026-12-13",
+        })
+        bill = transition_bill(bill, "reported", {
+            "committee_report": "Published committee report: recommend passage.",
+            "reported_on": "2026-12-13",
+        })
+        with self.assertRaises(ValueError):
+            transition_bill(bill, "passed", {
+                "recorded_vote": {
+                    "date": "2026-12-13", "votes_for": 30, "votes_against": 10,
+                    "abstentions": 0, "members_present": 40,
+                }
+            })
+        bill = transition_bill(bill, "passed", {
+            "recorded_vote": {
+                "date": "2026-12-13", "votes_for": 70, "votes_against": 40,
+                "abstentions": 5, "members_present": 115,
+            }
+        })
+        with self.assertRaises(ValueError):
+            transition_bill(bill, "assented", {})
+        bill = transition_bill(bill, "assented", {
+            "presidential_assent": {"signed_by": "President of the Republic", "date": "2026-12-14"}
+        })
+        bill = transition_bill(bill, "in_force", {"commencement_date": "2027-01-01"})
+        self.assertEqual(bill["status"], "in_force")
+        validate_bill(bill)
+
+    def test_bill_vote_must_match_recorded_outcome(self):
+        reported = {
+            "bill_id": "VY-BILL-2026-004",
+            "title": "Illustrative Bill",
+            "created_on": "2026-12-13",
+            "status": "reported",
+            "sponsor": "Cabinet",
+            "bill_text": "Illustrative full text.",
+            "fiscal_assessment": {"status": "completed", "estimated_vcr": 0},
+            "introduced_on": "2026-12-13",
+            "assigned_committee": "Finance and Appropriations",
+            "referred_on": "2026-12-13",
+            "committee_report": "No recommendation.",
+            "reported_on": "2026-12-13",
+        }
+        with self.assertRaises(ValueError):
+            transition_bill(reported, "rejected", {
+                "recorded_vote": {
+                    "date": "2026-12-13", "votes_for": 80, "votes_against": 20,
+                    "abstentions": 0, "members_present": 100,
+                }
+            })
+
 if __name__ == "__main__":
     unittest.main()
