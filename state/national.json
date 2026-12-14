@@ -1,41 +1,41 @@
 {
   "schema_version": 1,
-  "day": 0,
-  "date": "2026-12-13",
+  "day": 1,
+  "date": "2026-12-14",
   "population": {
-    "total": 1250000,
+    "total": 1250020,
     "working_age_share": 0.64,
     "labour_force_participation": 0.72,
     "unemployment_rate": 0.065,
     "annual_natural_growth": 0.006
   },
   "economy": {
-    "nominal_gdp_vcr": 42000000000,
-    "annual_real_growth": 0.018,
+    "nominal_gdp_vcr": 42004781999,
+    "annual_real_growth": 0.018000000000000002,
     "annual_inflation": 0.024,
     "base_interest_rate": 0.035,
     "productivity_index": 100.0,
     "confidence_index": 100.0,
     "sectors": {
       "agriculture": {
-        "nominal_value_added_vcr": 3360000000,
+        "nominal_value_added_vcr": 3360355398,
         "annual_real_growth": 0.015,
         "employment_share": 0.06
       },
       "industry": {
-        "nominal_value_added_vcr": 11760000000,
+        "nominal_value_added_vcr": 11761402235,
         "annual_real_growth": 0.02,
         "employment_share": 0.24
       },
       "services": {
-        "nominal_value_added_vcr": 26880000000,
+        "nominal_value_added_vcr": 26883024366,
         "annual_real_growth": 0.0175,
-        "employment_share": 0.70
+        "employment_share": 0.7
       }
     }
   },
   "public_finance": {
-    "treasury_cash_vcr": 4200000000,
+    "treasury_cash_vcr": 4198630137,
     "annual_revenue_vcr": 8400000000,
     "annual_spending_vcr": 8900000000,
     "public_debt_vcr": 12600000000,
@@ -66,5 +66,189 @@
     "foreign_reserves_vcr": 6500000000,
     "diplomatic_relations": []
   },
-  "last_cycle": null
+  "last_cycle": {
+    "day": 1,
+    "date": "2026-12-14",
+    "previous_state_sha256": "e1de93e1b22edb370e653ce06f907552d6efaa2391b2fef20e34ce09ad3c8035",
+    "resulting_state_sha256": "2592f7a3ee0cfc02ea17d08faee22207a4874a85a77824f3627073f0ec0c6370",
+    "finance_ledger": {
+      "date": "2026-12-14",
+      "currency": "VCR",
+      "opening_treasury_cash_vcr": 4200000000,
+      "opening_public_debt_vcr": 12600000000,
+      "revenue_categories_vcr": {
+        "personal_income_tax": 8767124,
+        "consumption_tax": 7671233,
+        "corporate_tax": 4383562,
+        "other_revenue": 2191781
+      },
+      "expenditure_categories_vcr": {
+        "social_protection": 7123288,
+        "healthcare": 4931507,
+        "education": 3287672,
+        "infrastructure": 3561644,
+        "defence_and_security": 2191781,
+        "public_administration": 1917808,
+        "debt_interest": 1369863
+      },
+      "total_revenue_vcr": 23013700,
+      "total_expenditure_vcr": 24383563,
+      "net_budget_balance_vcr": -1369863,
+      "cash_draw_vcr": 1369863,
+      "new_borrowing_vcr": 0,
+      "debt_repayment_vcr": 0,
+      "closing_treasury_cash_vcr": 4198630137,
+      "closing_public_debt_vcr": 12600000000
+    },
+    "federal_accounts": {
+      "federal_units": [
+        {
+          "id": "northmarch",
+          "name": "Northmarch",
+          "administrative_status": "proposed",
+          "population": 200003,
+          "nominal_gdp_vcr": 6267111934,
+          "employed_people": 86171,
+          "sector_accounts": {
+            "agriculture": {
+              "nominal_value_added_vcr": 739278188,
+              "employed_people": 5170
+            },
+            "industry": {
+              "nominal_value_added_vcr": 1764210335,
+              "employed_people": 20681
+            },
+            "services": {
+              "nominal_value_added_vcr": 3763623411,
+              "employed_people": 60320
+            }
+          },
+          "nominal_gdp_per_capita_vcr": 31335
+        },
+        {
+          "id": "westhaven",
+          "name": "Westhaven",
+          "administrative_status": "proposed",
+          "population": 187503,
+          "nominal_gdp_vcr": 6451937587,
+          "employed_people": 80785,
+          "sector_accounts": {
+            "agriculture": {
+              "nominal_value_added_vcr": 604863972,
+              "employed_people": 4847
+            },
+            "industry": {
+              "nominal_value_added_vcr": 2352280447,
+              "employed_people": 19388
+            },
+            "services": {
+              "nominal_value_added_vcr": 3494793168,
+              "employed_people": 56550
+            }
+          },
+          "nominal_gdp_per_capita_vcr": 34410
+        },
+        {
+          "id": "eastmere",
+          "name": "Eastmere",
+          "administrative_status": "proposed",
+          "population": 225004,
+          "nominal_gdp_vcr": 7796093326,
+          "employed_people": 96943,
+          "sector_accounts": {
+            "agriculture": {
+              "nominal_value_added_vcr": 403242648,
+              "employed_people": 5817
+            },
+            "industry": {
+              "nominal_value_added_vcr": 2822736536,
+              "employed_people": 23266
+            },
+            "services": {
+              "nominal_value_added_vcr": 4570114142,
+              "employed_people": 67860
+            }
+          },
+          "nominal_gdp_per_capita_vcr": 34649
+        },
+        {
+          "id": "southreach",
+          "name": "Southreach",
+          "administrative_status": "proposed",
+          "population": 250004,
+          "nominal_gdp_vcr": 6787969062,
+          "employed_people": 107714,
+          "sector_accounts": {
+            "agriculture": {
+              "nominal_value_added_vcr": 840088850,
+              "employed_people": 6463
+            },
+            "industry": {
+              "nominal_value_added_vcr": 1646596313,
+              "employed_people": 25851
+            },
+            "services": {
+              "nominal_value_added_vcr": 4301283899,
+              "employed_people": 75400
+            }
+          },
+          "nominal_gdp_per_capita_vcr": 27151
+        },
+        {
+          "id": "central_plains",
+          "name": "Central Plains",
+          "administrative_status": "proposed",
+          "population": 287505,
+          "nominal_gdp_vcr": 10097949686,
+          "employed_people": 123871,
+          "sector_accounts": {
+            "agriculture": {
+              "nominal_value_added_vcr": 672071080,
+              "employed_people": 7432
+            },
+            "industry": {
+              "nominal_value_added_vcr": 2705122514,
+              "employed_people": 29729
+            },
+            "services": {
+              "nominal_value_added_vcr": 6720756092,
+              "employed_people": 86710
+            }
+          },
+          "nominal_gdp_per_capita_vcr": 35123
+        },
+        {
+          "id": "federal_capital_district",
+          "name": "Federal Capital District",
+          "administrative_status": "proposed",
+          "population": 100001,
+          "nominal_gdp_vcr": 4603720404,
+          "employed_people": 43084,
+          "sector_accounts": {
+            "agriculture": {
+              "nominal_value_added_vcr": 100810660,
+              "employed_people": 2585
+            },
+            "industry": {
+              "nominal_value_added_vcr": 470456090,
+              "employed_people": 10341
+            },
+            "services": {
+              "nominal_value_added_vcr": 4032453654,
+              "employed_people": 30158
+            }
+          },
+          "nominal_gdp_per_capita_vcr": 46037
+        }
+      ],
+      "national_totals": {
+        "population": 1250020,
+        "nominal_gdp_vcr": 42004781999,
+        "employed_people": 538568,
+        "working_age_population": 800013,
+        "labour_force": 576009,
+        "unemployed_people": 37441
+      }
+    }
+  }
 }
